@@ -17,7 +17,10 @@
     "vitest": "^5.1.1"
   },
   "dependencies": {
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
     "jsqr": "^1.4.0",
     "qrcode": "^1.5.4"
-  }
+  },
+  "description": "Turn any link or photo into a beautiful, fully scannable QR code — right in your browser. No accounts, no watermark, no analytics, no server."
 }

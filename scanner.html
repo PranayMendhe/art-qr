@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Scan and verify post-quantum signed codes offline, entirely in your browser." />
+    <meta name="theme-color" content="#6f5bb5" />
+    <title>Signed code — scanner | Art QR</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Art QR
+        </a>
+        <nav class="header-nav">
+          <a class="header-link" href="./#editor">Editor</a>
+          <a class="header-link" href="./issuer.html">Signed code</a>
+          <a class="header-link is-active" href="./scanner.html">Scanner</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="signed-section">
+          <h1>Signed code — scanner</h1>
+          <p class="section-sub">
+            Scan with your camera or upload a photo. Verification runs entirely offline, against
+            the keys you've chosen to trust on this device.
+          </p>
+
+          <div class="trust-dialog" id="trust-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="trust-dialog-title">
+            <div class="trust-dialog-card">
+              <h2 id="trust-dialog-title">Trust this key?</h2>
+              <p>Someone shared a public key with you. Only trust it if you know who sent it.</p>
+              <p class="fingerprint-row"><span class="group-label">Label</span> <span id="trust-dialog-label"></span></p>
+              <p class="fingerprint-row"><span class="group-label">Fingerprint</span> <code id="trust-dialog-fingerprint"></code></p>
+              <div class="key-actions">
+                <button class="btn btn-primary" id="trust-dialog-confirm-btn" type="button">Trust this key</button>
+                <button class="btn btn-ghost" id="trust-dialog-cancel-btn" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="signed-grid">
+            <div class="signed-panel">
+              <div class="card">
+                <h2>Scan</h2>
+                <div class="camera-wrap">
+                  <video id="camera-video" playsinline muted></video>
+                </div>
+                <div class="key-actions">
+                  <button class="btn btn-primary" id="camera-start-btn" type="button">Start camera</button>
+                  <button class="btn btn-ghost" id="camera-stop-btn" type="button" hidden>Stop camera</button>
+                </div>
+                <p class="qr-error" id="camera-error" role="alert" hidden></p>
+
+                <div class="field-group">
+                  <label id="upload-label">Or upload a photo (select multiple for B/W codes)</label>
+                  <div class="dropzone" id="scan-dropzone" tabindex="0" role="button" aria-labelledby="upload-label">
+                    <p>Click to choose one or more images</p>
+                    <input id="scan-file-input" type="file" accept="image/*" multiple class="visually-hidden" aria-label="Upload images to scan" />
+                  </div>
+                </div>
+
+                <p class="help-text">
+                  Scanning a colour code just needs one good photo or camera frame. Scanning a B/W
+                  fallback set needs every piece — upload or scan them one at a time (or all at
+                  once) and progress is tracked below.
+                </p>
+              </div>
+
+              <div class="card">
+                <h2>Trusted issuers</h2>
+                <ul class="trusted-key-list" id="trusted-key-list"></ul>
+                <p class="help-text" id="trusted-key-empty">No trusted keys yet — add one below, or open a share link.</p>
+
+                <div class="field-group">
+                  <label for="paste-key-label">Label</label>
+                  <input id="paste-key-label" type="text" placeholder="Who does this key belong to?" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label for="paste-key-input">Public key (base64url)</label>
+                  <input id="paste-key-input" type="text" placeholder="Paste a public key" autocomplete="off" />
+                </div>
+                <button class="btn btn-ghost" id="add-trusted-key-btn" type="button">Add trusted key</button>
+                <p class="qr-error" id="trust-error" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="signed-output">
+              <div class="result-panel" id="result-panel" data-status="idle">
+                <p id="result-status">Scan or upload a code to see its result here.</p>
+                <p class="result-progress" id="result-progress" hidden></p>
+                <p class="result-message" id="result-message" hidden></p>
+                <p class="fingerprint-row" id="result-issuer" hidden><span class="group-label">Issuer</span> <span id="result-issuer-label"></span></p>
+                <p class="fingerprint-row" id="result-fingerprint-row" hidden><span class="group-label">Fingerprint</span> <code id="result-fingerprint"></code></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Free · runs in your browser · no account · no watermark</p>
+        <a href="https://github.com/PranayMendhe/art-qr" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/scanner.ts"></script>
+  </body>
+</html>
