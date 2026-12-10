@@ -29,6 +29,52 @@ your browser. No accounts, no watermark, no analytics, no server.
   resolution offscreen, with the final pixel dimensions shown before you
   download.
 
+## Signed code
+
+A second mode, separate from the art QR editor: **Signed code** lets an
+issuer sign a short message with a post-quantum keypair
+([ML-DSA-44](https://www.npmjs.com/package/@noble/post-quantum)) and turn it
+into a code that a scanner can verify offline — no backend, no accounts,
+nothing leaves either browser.
+
+- **Issuer page** (`issuer.html`) — generate or import an ML-DSA-44 keypair
+  (the secret key is generated in your browser and stored there only if you
+  opt in to "remember this key on this device"), sign a short message
+  (≤200 bytes), and render it as either:
+  - a **colour code**: one image made of 3 overlaid binary QR symbols (a
+    CMY-style ink composite — cyan/magenta/yellow layers separated back out
+    by colour channel), packing the whole signed envelope into a single
+    scan, or
+  - a **B/W fallback**: the same signed envelope split across 2–3 plain
+    black-and-white QR codes, for black-and-white printing.
+
+  The issuer can also download a full key backup (secret + public key, as
+  JSON) and share their public key as a link
+  (`scanner.html#trust=<key>&label=<name>`).
+
+- **Scanner page** (`scanner.html`) — scans with the rear camera or an
+  uploaded photo (multiple files for a B/W set), reassembles the pieces,
+  and checks the signature against a local **trust store** of public keys
+  you've explicitly added. Opening a shared key link shows a confirm dialog
+  (label + fingerprint) before anything is trusted. Results are one of:
+  **VALID** (signature checks out against a trusted key), **INVALID**
+  (signature doesn't match), or **UNKNOWN ISSUER** (the signing key isn't
+  one you trust) — a valid signature from an untrusted key is always
+  reported as unknown, never as valid.
+
+**Trust model:** the public key is never embedded in the code itself —
+only an 8-byte key id (derived from it) is. A scanner can only reach
+"VALID" for a key id it already trusts, added either by pasting a public
+key or by confirming a share link. There is no central authority; trust is
+local to each scanner's browser.
+
+**Limitations:** colour codes need decent colour printing or a good screen
+to scan reliably — use the B/W fallback for black-and-white printing.
+Camera scanning depends on lighting and focus like any QR code. This is a
+demonstration of post-quantum signing in the browser, not an audited
+security product — don't use it for anything where a forged or
+unverifiable code would cause real harm.
+
 ## Privacy
 
 Everything — image processing, QR generation, and rendering — happens

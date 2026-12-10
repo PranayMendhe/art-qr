@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Issue post-quantum signed codes — generate a keypair and sign a short message, entirely in your browser." />
+    <meta name="theme-color" content="#6f5bb5" />
+    <title>Signed code — issuer | Art QR</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Art QR
+        </a>
+        <nav class="header-nav">
+          <a class="header-link" href="./#editor">Editor</a>
+          <a class="header-link is-active" href="./issuer.html">Signed code</a>
+          <a class="header-link" href="./scanner.html">Scanner</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="signed-section">
+          <h1>Signed code — issuer</h1>
+          <p class="section-sub">
+            Generate a post-quantum keypair, sign a short message, and turn it into a code. The
+            secret key is generated and stays in this browser — it is never sent anywhere.
+          </p>
+
+          <div class="signed-grid">
+            <div class="signed-panel">
+              <div class="card">
+                <h2>Your issuer key</h2>
+                <p class="help-text">
+                  ML-DSA-44 is a post-quantum signature scheme — codes signed with it stay
+                  verifiable even against future quantum computers.
+                </p>
+
+                <div class="field-group">
+                  <label for="issuer-label">Issuer label</label>
+                  <input id="issuer-label" type="text" placeholder="Your name or organization" autocomplete="off" />
+                </div>
+
+                <div class="key-actions">
+                  <button class="btn btn-primary" id="generate-key-btn" type="button">Generate new key</button>
+                  <button class="btn btn-ghost" id="import-key-btn" type="button">Import backup…</button>
+                  <input id="import-key-input" type="file" accept="application/json" class="visually-hidden" aria-label="Import a key backup file" />
+                </div>
+
+                <div class="key-info" id="key-info" hidden>
+                  <p class="fingerprint-row">
+                    <span class="group-label">Fingerprint</span>
+                    <code id="key-fingerprint"></code>
+                  </p>
+
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="remember-key-checkbox" />
+                    Remember this key on this device
+                  </label>
+                  <p class="warn-text">
+                    Your secret key never leaves this browser. If you clear site data or switch
+                    devices without a backup, it is gone for good — anyone can still verify codes
+                    you already signed, but you won't be able to sign new ones as this issuer.
+                  </p>
+
+                  <button class="btn btn-ghost btn-block" id="download-backup-btn" type="button">Download key backup</button>
+
+                  <div class="field-group share-row">
+                    <label for="share-link">Share my public key</label>
+                    <div class="share-controls">
+                      <input id="share-link" type="text" readonly />
+                      <button class="btn btn-ghost" id="copy-share-link-btn" type="button">Copy</button>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="qr-error" id="key-error" role="alert" hidden></p>
+              </div>
+
+              <div class="card">
+                <h2>Message</h2>
+                <div class="field-group">
+                  <label for="message-input">Short message to sign</label>
+                  <textarea id="message-input" rows="3" placeholder="e.g. a product claim, a ticket id, a short note" maxlength="400"></textarea>
+                  <p class="byte-counter" id="byte-counter" aria-live="polite">0 / 200 bytes</p>
+                  <p class="qr-error" id="message-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <span class="group-label">B/W fallback pieces</span>
+                  <div class="segmented" role="group" aria-label="Number of B/W codes" id="bw-count-group">
+                    <button class="toggle-option is-active" type="button" data-bw-count="2" aria-pressed="true">2 codes</button>
+                    <button class="toggle-option" type="button" data-bw-count="3" aria-pressed="false">3 codes</button>
+                  </div>
+                </div>
+
+                <div class="key-actions">
+                  <button class="btn btn-primary" id="render-color-btn" type="button">Render colour code</button>
+                  <button class="btn btn-ghost" id="render-bw-btn" type="button">Render B/W codes</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="signed-output" id="signed-output">
+              <p class="help-text">Generate a key and sign a message to see your code here.</p>
+            </div>
+          </div>
+
+          <p class="help-text">
+            Colour codes pack more into one image but need good colour printing or a good screen
+            to scan reliably. If you're printing in black and white, use the B/W fallback — it
+            splits the same signed message across 2–3 plain QR codes instead.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Free · runs in your browser · no account · no watermark</p>
+        <a href="https://github.com/PranayMendhe/art-qr" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/issuer.ts"></script>
+  </body>
+</html>
